@@ -5,7 +5,7 @@ Initial designs and discussions have resulted in the following plan for implemen
 # Domain Model
 
 ![swodlr-uml](https://user-images.githubusercontent.com/89428916/187322597-a77a2b2c-ba73-480c-8a4e-92529dc47769.png)
-![swodlr-uml](https://user-images.githubusercontent.com/89428916/187322607-84692fa1-76ed-4755-9e4a-3c978b4ff324.png)
+![swodlr-functions](https://user-images.githubusercontent.com/89428916/187322772-440aabee-1081-49a2-854b-91bdf5083832.png)
 ![swodlr-state](https://user-images.githubusercontent.com/89428916/187322619-6841cd26-68a9-4e52-837d-21c232ae3fdd.png)
 
 # Infrastructure
