@@ -10,4 +10,4 @@ Initial designs and discussions have resulted in the following plan for implemen
 
 # Infrastructure
 
-![swodlr-infrastructure](https://user-images.githubusercontent.com/89428916/187322638-fe29869d-bb4b
+![swodlr-infrastructure](https://user-images.githubusercontent.com/89428916/187322638-fe29869d-bb4b)
