@@ -1,5 +1,5 @@
 Initial designs and discussions have resulted in the following plan for implementation.
-[swodlr architecture.odp](https://github.com/podaac/swodlr/files/9448631/swodlr.architecture.odp)
+[swodlr architecture.pdf](https://github.com/podaac/swodlr/files/9956516/swodlr.architecture.pdf)
 
 
 # Domain Model
