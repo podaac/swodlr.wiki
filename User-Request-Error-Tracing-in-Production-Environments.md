@@ -22,4 +22,59 @@ SWODLR's user request flow several stages detailed in the table below. Next to e
 
 ## Efficiently Tracing Errors
 
-SWODLR API provides timestamps at which every status within the system is updated. Combining this data with AWS's Log Group filtering allows operators to efficiently search through logs. For example, let's say that there's a user who's product has generated an error within the system 
+SWODLR API provides timestamps at which every status within the system is updated. Combining this data with AWS's Log Group filtering allows operators to efficiently search through logs.
+
+For example, let's say that there's a user who's product has generated an error within the system. The ID for that product is `2b8dc090-a4d2-4e33-9f1d-4cdbe713b878`. We can query SWODLR API for the current and past statuses of that product.
+
+### Request
+
+```
+{
+  l2RasterProduct(id: "2b8dc090-a4d2-4e33-9f1d-4cdbe713b878") {
+    status(limit: 10) {
+      id
+      timestamp
+      state
+      reason
+    }
+  }
+}
+
+```
+
+### Response
+
+```
+{
+	"data": {
+		"l2RasterProduct": {
+			"status": [
+				{
+					"id": "ecbada18-3fd1-407f-9e95-faf2d726527f",
+					"timestamp": "2024-02-26T20:59:08.195",
+					"state": "GENERATING",
+					"reason": null
+				},
+				{
+					"id": "f7d2f162-7cf5-4de3-932b-767866c7e476",
+					"timestamp": "2024-02-26T20:53:57.807182",
+					"state": "NEW",
+					"reason": null
+				}
+			]
+		}
+	}
+}
+```
+
+We can see that the product was left in the `GENERATING` stage since it was last seen by SWODLR. Now taking both the product ID, the timestamp of the last event, and the Log Groups in the above table, we can search through Cloudwatch for signs of where the pipeline has gone awry. We'll first start by looking at the `submit_evaluate` log group.
+
+First set the search to the approximate time at which the status you're investigating occurred.
+
+<img width="1188" alt="image" src="https://github.com/podaac/swodlr/assets/6669209/1045f3f7-8f87-496f-962b-93fa16f4452a">
+
+Within the search, enter in: `%product_id: [PUT_PRODUCT_ID_HERE]%`. This search filter will search for the occurrence of the product id which is appended as part of every log associated with a product generation. For this example, we'll be using `%product_id: 2b8dc090-a4d2-4e33-9f1d-4cdbe713b878%`.
+
+<img width="1188" alt="Screenshot 2024-02-26 at 2 01 00 PM" src="https://github.com/podaac/swodlr/assets/6669209/06902fed-6482-4eea-9c45-65d9fbf4727d">
+
+This should now provide you with logs from which the behavior of the system can be investigated further. Happy error tracing!
