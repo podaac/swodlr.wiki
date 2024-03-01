@@ -44,13 +44,6 @@ SWODLR API provides timestamps at which every status within the system is update
 
 For example, let's say that there's a user who's product has generated an error within the system. The ID for that product is `2b8dc090-a4d2-4e33-9f1d-4cdbe713b878`. We can query SWODLR API for the current and past statuses of that product.
 
-### Example CURL Command
-
-
-
-Please note that SWODLR utilizes OPS EDL in all environments.
-
-
 ### Request
 
 ```graphql
